@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4d4d4d">
+  <title>Zelos Esports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" aria-label="Primary navigation">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Zelos home">
+        <img src="assets/logo.png" alt="Zelos">
+      </a>
+      <nav class="desktop-nav" aria-label="Main menu">
+        <a href="#competition">Competition</a>
+        <a href="#apparel">Apparel</a>
+        <a href="#community">Community</a>
+      </nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-drawer" aria-label="Open menu">
+        <img src="assets/menu.svg" alt="" aria-hidden="true">
+      </button>
+    </div>
+  </header>
+
+  <aside class="menu-drawer" id="menu-drawer" aria-hidden="true" aria-label="Mobile menu">
+    <button class="drawer-close" type="button" aria-label="Close menu">×</button>
+    <nav aria-label="Mobile menu">
+      <a href="#competition">Competition</a>
+      <a href="#apparel">Apparel</a>
+      <a href="#community">Community</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop" hidden></div>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-label="Zelos introduction">
+      <img class="hero-poster" src="assets/hero.png" alt="Zelos esports team banner">
+      <video
+        class="hero-video hero-video--idle"
+        data-hero-video="idle"
+        muted
+        playsinline
+        autoplay
+        loop
+        preload="metadata"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <source src="assets/videos/start-idle.mp4" type="video/mp4">
+      </video>
+      <video
+        class="hero-video hero-video--scroll"
+        data-hero-video="scroll"
+        muted
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <source src="assets/videos/scrolling-animation.mp4" type="video/mp4">
+      </video>
+      <video
+        class="hero-video hero-video--end"
+        data-hero-video="end"
+        muted
+        playsinline
+        loop
+        preload="metadata"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <source src="assets/videos/End-idle.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <section class="teams section" id="competition" aria-labelledby="teams-heading">
+      <div class="section-heading section-heading--wings">
+        <img class="heading-wing" src="assets/wings-black.png" alt="" aria-hidden="true">
+        <h1 id="teams-heading">Meet Our Teams</h1>
+      </div>
+
+      <div class="team-grid">
+        <button class="team-card" type="button" data-team-select="rocket-league" aria-pressed="false" aria-controls="team-details">
+          <img class="team-card__image" src="assets/team-rl.png" alt="" aria-hidden="true">
+          <span class="team-card__overlay" aria-hidden="true">
+            <img class="team-card__mark team-card__mark--rocket-league" src="assets/team-rl-mark.svg" alt="">
+            <span class="team-card__name">Rocket League</span>
+          </span>
+          <span class="visually-hidden">Select the Rocket League team</span>
+        </button>
+        <button class="team-card" type="button" data-team-select="rainbow-six" aria-pressed="false" aria-controls="team-details">
+          <img class="team-card__image" src="assets/team-r6.png" alt="" aria-hidden="true">
+          <span class="team-card__overlay" aria-hidden="true">
+            <img class="team-card__mark team-card__mark--rainbow-six" src="assets/team-r6-mark.svg" alt="">
+            <span class="team-card__name">Rainbow 6 Siege</span>
+          </span>
+          <span class="visually-hidden">Select the Rainbow 6 Siege team</span>
+        </button>
+        <button class="team-card" type="button" data-team-select="league-of-legends" aria-pressed="false" aria-controls="team-details">
+          <img class="team-card__image" src="assets/team-lol.png" alt="" aria-hidden="true">
+          <span class="team-card__overlay" aria-hidden="true">
+            <img class="team-card__mark team-card__mark--league-of-legends" src="assets/team-lol-mark-art.svg" alt="">
+            <span class="team-card__name">League of Legends</span>
+          </span>
+          <span class="visually-hidden">Select the League of Legends team</span>
+        </button>
+      </div>
+
+      <div class="team-details" id="team-details" aria-live="polite" hidden>
+        <article class="team-detail team-detail--rocket-league" data-team-detail="rocket-league" aria-labelledby="team-detail-rocket-heading" hidden>
+          <img class="team-detail__emblem team-detail__emblem--rocket-league" src="assets/team-selected-rl-mark.svg" alt="" aria-hidden="true">
+          <h2 class="team-detail__heading" id="team-detail-rocket-heading">Rocket League</h2>
+          <div class="team-detail__content">
+            <ul class="team-roster team-roster--three" aria-label="Rocket League roster">
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Bufo</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Blazer</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Xel</span></li>
+            </ul>
+            <section class="team-matches" aria-labelledby="rocket-matches-heading">
+              <h3 id="rocket-matches-heading">Upcoming Matches</h3>
+              <p>No scheduled Events</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="team-detail team-detail--rainbow-six" data-team-detail="rainbow-six" aria-labelledby="team-detail-r6-heading" hidden>
+          <img class="team-detail__emblem team-detail__emblem--rainbow-six" src="assets/team-selected-r6-mark.svg" alt="" aria-hidden="true">
+          <h2 class="team-detail__heading" id="team-detail-r6-heading">Rainbow 6</h2>
+          <div class="team-detail__content">
+            <ul class="team-roster team-roster--five" aria-label="Rainbow 6 roster">
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Mark “Flawless”</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Nate “Spooman”</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Tyler “Bronze”</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Will “Wilson”</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Jourdan “spiddiga”</span></li>
+            </ul>
+            <section class="team-matches" aria-labelledby="r6-matches-heading">
+              <h3 id="r6-matches-heading">Upcoming Matches</h3>
+              <p>No scheduled Events</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="team-detail team-detail--league-of-legends" data-team-detail="league-of-legends" aria-labelledby="team-detail-lol-heading" hidden>
+          <img class="team-detail__emblem team-detail__emblem--league-of-legends" src="assets/team-selected-lol-mark.svg" alt="" aria-hidden="true">
+          <h2 class="team-detail__heading" id="team-detail-lol-heading">League of Legends</h2>
+          <div class="team-detail__content">
+            <ul class="team-roster team-roster--five" aria-label="League of Legends roster">
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Player 1</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Player 2</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Player 3</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Player 4</span></li>
+              <li class="team-roster__member"><img src="assets/team-player-placeholder.png" alt=""><span>Player 5</span></li>
+            </ul>
+            <section class="team-matches" aria-labelledby="lol-matches-heading">
+              <h3 id="lol-matches-heading">Upcoming Matches</h3>
+              <p>No scheduled Events</p>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="apparel-section section" id="apparel" aria-labelledby="apparel-heading">
+      <div class="apparel-banner">
+        <img class="apparel-banner-bg" src="assets/apparel-banner.png" alt="" aria-hidden="true">
+        <div class="apparel-banner-heading">
+          <h2 id="apparel-heading">Featured Apparel</h2>
+          <img src="assets/wings-white.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+
+      <div class="apparel-grid">
+        <article class="apparel-card">
+          <div class="apparel-image"><img src="assets/apparel-odin.png" alt="Odin Windbreaker"></div>
+          <h3>Odin Windbreaker</h3>
+          <p>$90</p>
+        </article>
+        <article class="apparel-card">
+          <div class="apparel-image apparel-image--long-sleeve"><img src="assets/apparel-long-sleeve.png" alt="Zelos Long Sleeve"></div>
+          <h3>Long Sleeve</h3>
+          <p>$40</p>
+        </article>
+        <article class="apparel-card">
+          <div class="apparel-image"><img src="assets/apparel-poseidon.png" alt="Poseidon jersey"></div>
+          <h3>Poseidon Jersey</h3>
+          <p>$70</p>
+        </article>
+      </div>
+
+      <div class="apparel-action">
+        <a class="button" href="#apparel">View All</a>
+      </div>
+    </section>
+
+    <section class="community section" id="community" aria-labelledby="community-heading">
+      <div class="section-heading section-heading--connected">
+        <img src="assets/get-connected-logo.png" alt="" aria-hidden="true">
+        <h2 id="community-heading">Get Connected</h2>
+      </div>
+
+      <div class="community-panel">
+        <div class="community-left">
+          <h3>Join Our Community</h3>
+          <div class="social-row" aria-label="Zelos social media">
+            <a href="#" aria-label="Zelos on Instagram"><img src="assets/instagram.svg" alt=""></a>
+            <a href="#" aria-label="Zelos on YouTube"><img src="assets/youtube.svg" alt=""></a>
+            <a href="#" aria-label="Zelos on X"><img src="assets/x.svg" alt=""></a>
+          </div>
+          <form class="subscribe-form" novalidate>
+            <label for="email">Stay in the Loop:</label>
+            <div class="subscribe-control">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter email address" required>
+              <button type="submit">Subscribe</button>
+            </div>
+            <p class="form-message" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="community-discord">
+          <h3>Discord:</h3>
+          <img src="assets/discord.png" alt="Zelos Discord community">
+        </div>
+      </div>
+    </section>
+
+    <section class="creators section" aria-labelledby="creators-heading">
+      <h2 id="creators-heading">Content Creators</h2>
+      <div class="creator-block">
+        <img class="creator-avatar" src="assets/creator.png" alt="Nvmco">
+        <p>Nvmco</p>
+        <img class="twitch-icon" src="assets/twitch.svg" alt="Twitch">
+      </div>
+    </section>
+
+    <section class="core section" aria-labelledby="core-heading">
+      <h2 id="core-heading">Zelos Core</h2>
+      <div class="founder-profile">
+        <img src="assets/founder.png" alt="Joey Dikeman, Founder and CEO">
+        <p>Joey Dikeman · Founder/CEO</p>
+      </div>
+      <div class="core-description">
+        <img src="assets/zelos-core.png" alt="Zelos">
+        <p>Centralizing the three branches of esports; competition, content creation, and fashion, Zelos is a brand looking to bring people together, no matter their passion. Headquartered in Colorado, Zelos is proud to represent the North American region as we compete against our international rivals.</p>
+      </div>
+    </section>
+
+    <section class="sponsors" aria-label="Zelos sponsors">
+      <img src="assets/rogue.png" alt="Rogue">
+      <img src="assets/ics.png" alt="ICS">
+      <img src="assets/aor.png" alt="AOR">
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/zelos-core.png" alt="Zelos">
+        <p>© Copyright <span id="year"></span></p>
+      </div>
+      <div class="footer-contact">
+        <h2>Contact Us</h2>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a>
+          <a href="#" aria-label="YouTube"><img src="assets/youtube.svg" alt=""></a>
+          <a href="#" aria-label="X"><img src="assets/x.svg" alt=""></a>
+        </div>
+        <p>Phone number</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer menu">
+        <div><h2>Our Partners</h2><a href="#">Clothing Partner</a><a href="#">Tech Partner</a></div>
+        <div><h2>Content</h2><a href="#">Competition</a><a href="#">Apparel</a><a href="#">Community</a></div>
+        <div><h2>Company</h2><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
